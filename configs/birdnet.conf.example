@@ -1,0 +1,71 @@
+################################################################################
+#                    Configuration settings for FrogNet-Pi                     #
+#          Standalone Amphibian (Frog & Toad) Acoustic Monitoring Station      #
+################################################################################
+
+SITE_NAME="FrogNet-Pi"
+
+#--------------------- Required: Latitude, and Longitude ----------------------#
+# Set your station's latitude and longitude
+LATITUDE=28.0000
+LONGITUDE=-82.0000
+
+#--------------------------------- Model --------------------------------------#
+# BirdNET V2.4 6K Global Model natively includes 41 North American / Florida
+# frog & toad species. Paired with include_species_list.txt and
+# whitelist_species_list.txt, all bird detections are excluded and eBird
+# occurrence suppression is bypassed for amphibians.
+MODEL=BirdNET_GLOBAL_6K_V2.4_Model_FP16
+SF_THRESH=0.03
+DATA_MODEL_VERSION=1
+
+#---------------------  BirdWeather Station Information -----------------------#
+BIRDWEATHER_ID=
+
+#-----------------------  Web Interface User Password  ------------------------#
+CADDY_PWD=frognet
+ICE_PWD=frognetpi
+BIRDNETPI_URL=
+RTSP_STREAM=
+RTSP_STREAM_TO_LIVESTREAM="0"
+
+#-----------------------  Apprise Notification Configuration ------------------#
+APPRISE_NOTIFICATION_TITLE="New FrogNet-Pi Detection"
+APPRISE_NOTIFICATION_BODY="A $comname ($sciname) was just heard calling with a confidence of $confidence"
+APPRISE_NOTIFY_EACH_DETECTION=0
+APPRISE_NOTIFY_NEW_SPECIES=0
+APPRISE_WEEKLY_REPORT=1
+APPRISE_NOTIFY_NEW_SPECIES_EACH_DAY=1
+APPRISE_MINIMUM_SECONDS_BETWEEN_NOTIFICATIONS_PER_SPECIES=0
+APPRISE_ONLY_NOTIFY_SPECIES_NAMES=""
+APPRISE_ONLY_NOTIFY_SPECIES_NAMES_2=""
+
+#----------------------  Image Provider Configuration -------------------------#
+IMAGE_PROVIDER=WIKIPEDIA
+FLICKR_API_KEY=
+FLICKR_FILTER_EMAIL=
+INFO_SITE="WIKIPEDIA"
+COLOR_SCHEME="light"
+
+#------------------------------  Disk Management  -----------------------------#
+FULL_DISK=purge
+PURGE_THRESHOLD=75
+MAX_FILES_SPECIES=0
+
+#-------------------------  Recording & Acoustic Tuning -----------------------#
+# Fyvadio HY-MIC07 Conference USB Omnidirectional Condenser Microphone (48 kHz)
+RECS_DIR=/home/frognet/BirdSongs
+EXTRACTED=/home/frognet/BirdSongs/Extracted
+PROCESSED=/home/frognet/BirdSongs/Processed
+REC_CARD=default
+CHANNELS=1
+AUDIOFMT=wav
+RECORDING_LENGTH=15
+EXTRACTION_LENGTH=3
+OVERLAP=0.0
+CONFIDENCE=0.1
+SENSITIVITY=1.5
+PRIVACY_THRESHOLD=2
+
+DATABASE_LANG=en
+IDFILE=/home/frognet/BirdNET-Pi/IdentifiedSoFar.txt

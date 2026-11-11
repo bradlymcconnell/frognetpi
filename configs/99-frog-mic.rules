@@ -1,0 +1,6 @@
+# Persistent ALSA Card Binding & Unmute Rule for FrogNet-Pi USB Microphone
+# Supports Fyvadio HY-MIC07 (B0CP7ZSJK9) & USB Audio Class 1.0/2.0 Omnidirectional Mics
+# Install to: /etc/udev/rules.d/99-frog-mic.rules
+
+# Bind primary USB Audio Capture device to persistent ALSA card name "FrogMic", set 100% gain, restart recording, and trigger health recovery check
+SUBSYSTEM=="sound", ATTRS{idVendor}=="*", KERNEL=="card*", ENV{ID_BUS}=="usb", ATTR{id}="FrogMic", RUN+="/bin/sh -c '/usr/bin/amixer -c FrogMic sset Mic unmute 100%% cap; /bin/systemctl --no-block restart birdnet_recording.service; /bin/systemctl --no-block start frognet-mic-healthcheck.service'"
